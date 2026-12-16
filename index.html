@@ -34,80 +34,295 @@ img {
 
 /* ================= LOGIN PAGE ================= */
 
+
+/* ================= PREMIUM LOGIN PAGE ================= */
+
+/* ================= ROMANTIC LOGIN BACKGROUND ================= */
+
 .login-page {
     width: 100%;
     min-height: 100vh;
 
-    /* FULL SCREEN BACKGROUND IMAGE */
-    background-image:
-        linear-gradient(90deg, rgba(30,10,20,.60), rgba(30,10,20,.05)),
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 7%;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 5, 25, 0.55),
+            rgba(35, 5, 25, 0.08)
+        ),
         url("bg.jpeg");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    display: flex;
-    align-items: center;
-    padding: 7%;
 }
 
+/* LOGIN CARD LEFT SIDE */
+
 .login-box {
-    width: 380px;
+    width: 430px;
     max-width: 100%;
+
     padding: 45px 35px;
 
     text-align: center;
-    background: rgba(255, 162, 210, 0.9);
 
-    border-radius: 22px;
-    box-shadow: 0 10px 40px rgba(211, 73, 140, 0.2);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 210, 230, 0.20);
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+
+    position: relative;
+    z-index: 5;
+
+    animation: cardAppear 1.2s ease;
 }
 
+/* HEADING */
+
 .login-box h1 {
-    color: #c44572;
-    font-size: 32px;
-    margin-bottom: 15px;
+    color: white;
+    font-size: 34px;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 15px #a52b62;
 }
 
 .login-box p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.8;
     margin-bottom: 25px;
-    line-height: 1.7;
 }
+
+/* INPUT */
 
 .login-box input {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #e9a7bd;
-    border-radius: 12px;
-    outline: none;
-    margin-bottom: 15px;
+    padding: 15px;
+    border: 2px solid white;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.9);
+    color: #a52b62;
     font-size: 16px;
+    outline: none;
+    margin-bottom: 18px;
 }
 
-button {
+/* BUTTON */
+
+.login-box button {
+    width: 100%;
+    padding: 16px;
     border: none;
-    cursor: pointer;
-    background: #d65383;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg,#ff77a8,#d63378);
+
     color: white;
-    padding: 13px 28px;
-    border-radius: 30px;
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(214,51,120,.4);
+
     transition: .3s;
 }
 
-button:hover {
-    background: #ae3261;
-    transform: scale(1.04);
+.login-box button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(255,100,160,.7);
 }
+
+/* COUNTDOWN */
+
+#countdown h2,
+#timer {
+    color: white;
+    text-shadow: 0 0 15px #ff7eb3;
+    margin-bottom: 20px;
+}
+
+#timer {
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+/* ERROR */
 
 .error {
-    color: #d00045;
-    margin-top: 12px;
+    color: white;
+    margin-top: 15px;
 }
 
+/* ================= FLOATING HEARTS ================= */
+
+.background-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.background-hearts span {
+    position: absolute;
+    bottom: -100px;
+
+    color: #ffb6d2;
+
+    opacity: 0;
+
+    animation: heartFloat linear infinite;
+
+    text-shadow: 0 0 15px rgba(255,80,150,.8);
+}
+
+/* DIFFERENT HEART POSITIONS */
+
+.background-hearts span:nth-child(1) {
+    left: 5%;
+    font-size: 35px;
+    animation-duration: 9s;
+}
+
+.background-hearts span:nth-child(2) {
+    left: 15%;
+    font-size: 22px;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.background-hearts span:nth-child(3) {
+    left: 30%;
+    font-size: 45px;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.background-hearts span:nth-child(4) {
+    left: 45%;
+    font-size: 25px;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.background-hearts span:nth-child(5) {
+    left: 60%;
+    font-size: 38px;
+    animation-duration: 13s;
+    animation-delay: 2s;
+}
+
+.background-hearts span:nth-child(6) {
+    left: 72%;
+    font-size: 20px;
+    animation-duration: 9s;
+    animation-delay: 3s;
+}
+
+.background-hearts span:nth-child(7) {
+    left: 85%;
+    font-size: 50px;
+    animation-duration: 14s;
+    animation-delay: 1s;
+}
+
+.background-hearts span:nth-child(8) {
+    left: 95%;
+    font-size: 28px;
+    animation-duration: 11s;
+    animation-delay: 5s;
+}
+
+.background-hearts span:nth-child(9) {
+    left: 25%;
+    font-size: 18px;
+    animation-duration: 8s;
+    animation-delay: 6s;
+}
+
+.background-hearts span:nth-child(10) {
+    left: 55%;
+    font-size: 30px;
+    animation-duration: 12s;
+    animation-delay: 7s;
+}
+
+@keyframes heartFloat {
+
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.7);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* CARD ANIMATION */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .login-page {
+        justify-content: center;
+        padding: 20px;
+        background-position: center;
+    }
+
+    .login-box {
+        padding: 35px 22px;
+    }
+
+    .login-box h1 {
+        font-size: 27px;
+    }
+
+    #timer {
+        font-size: 17px;
+    }
+}
+
+
 /* ================= MAIN WEBSITE ================= */
+
+
 
 #website {
     display: none;
@@ -466,30 +681,51 @@ footer {
 
 <!-- ================= LOGIN PAGE ================= -->
 
+
+<!-- BACKGROUND FLOATING HEARTS -->
+
+<div class="background-hearts">
+    <span>❤️</span>
+    <span>💕</span>
+    <span>💗</span>
+    <span>♡</span>
+    <span>💖</span>
+    <span>♥</span>
+    <span>💞</span>
+    <span>❤️</span>
+    <span>💘</span>
+    <span>💕</span>
+</div>
+
 <div class="login-page" id="loginPage">
 
     <div class="login-box">
 
         <h1>Our Little World ❤️</h1>
 
-        <p>
+        <p id="loginMessage">
             A little place filled with our memories,
             love and happiness.
             <br>
-            Enter the secret password to enter.
+            Our little world will open on 30 December 2026. ❤️
         </p>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-        >
+        <div id="countdown" class="countdown" aria-live="polite"></div>
 
-        <button onclick="unlockWebsite()">
-            Unlock My World ❤️
-        </button>
+        <div id="loginControls" style="display: none;">
+            <p>The wait is over. Enter the secret password to enter. ❤️</p>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+            >
 
-        <div class="error" id="error"></div>
+            <button onclick="unlockWebsite()">
+                Unlock My World ❤️
+            </button>
+
+            <div class="error" id="error"></div>
+        </div>
 
     </div>
 
@@ -712,12 +948,61 @@ I love you so much. You will always be a special part of my heart. ❤️
 
 <script>
 
-/* PASSWORD */
+/* OPEN THE LOGIN ON 30 DECEMBER 2026 (INDIA TIME) */
 
+
+/* ================= DATE LOCK ================= */
+
+const openingTime = new Date("2026-12-30T00:00:00+05:30").getTime();
+
+const countdownElement = document.getElementById("countdown");
+const loginControls = document.getElementById("loginControls");
+const loginMessage = document.getElementById("loginMessage");
 
 const correctPassword = "yala@411";
 
+let countdownTimer;
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const distance = openingTime - now;
+
+    if (distance <= 0) {
+
+        countdownElement.textContent =
+            "It's time! Our little world is now open. ❤️";
+
+        loginMessage.textContent =
+            "The wait is over. Welcome to our little world. ❤️";
+
+        loginControls.style.display = "block";
+
+        if (countdownTimer) {
+            clearInterval(countdownTimer);
+        }
+
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    countdownElement.textContent =
+        `${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
+}
+
+updateCountdown();
+countdownTimer = setInterval(updateCountdown, 1000);
+
+
+/* ================= PASSWORD ================= */
+
 function unlockWebsite() {
+
+    if (Date.now() < openingTime) return;
 
     const enteredPassword =
         document.getElementById("password").value;
@@ -736,9 +1021,9 @@ function unlockWebsite() {
 
         document.getElementById("error").textContent =
             "Oops! Wrong password. Try again ❤️";
-
     }
 }
+
 
 /* ENTER KEY */
 
@@ -749,6 +1034,7 @@ document.getElementById("password").addEventListener("keydown", function(e) {
     }
 
 });
+
 
 /* FLIP MEMORY CARDS */
 
