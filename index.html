@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little World ❤️</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff4f7;
+    color: #633b4a;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+
+    /* FULL SCREEN BACKGROUND IMAGE */
+    background-image:
+        linear-gradient(90deg, rgba(30,10,20,.60), rgba(30,10,20,.05)),
+        url("bg.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 7%;
+}
+
+.login-box {
+    width: 380px;
+    max-width: 100%;
+    padding: 45px 35px;
+
+    text-align: center;
+    background: rgba(255, 162, 210, 0.9);
+
+    border-radius: 22px;
+    box-shadow: 0 10px 40px rgba(211, 73, 140, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+.login-box h1 {
+    color: #c44572;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.login-box p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e9a7bd;
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    background: #d65383;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #ae3261;
+    transform: scale(1.04);
+}
+
+.error {
+    color: #d00045;
+    margin-top: 12px;
+}
+
+/* ================= MAIN WEBSITE ================= */
+
+#website {
+    display: none;
+}
+
+section {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.section-title {
+    color: #bd4773;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.section-text {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* ================= WELCOME SECTION ================= */
+
+.welcome-section {
+    background: linear-gradient(135deg,#ffe1eb,#fff7fa);
+}
+
+.welcome-image {
+
+    /* IMAGE SIZE: 500 x 500 */
+    width: 500px;
+    height: 500px;
+
+    max-width: 100%;
+    object-fit: cover;
+
+    border-radius: 25px;
+    margin: 25px auto;
+
+    box-shadow: 0 8px 30px #d99aaf;
+}
+
+.welcome-section h2 {
+    color: #bd4773;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* ================= I MISS YOU SECTION ================= */
+
+.miss-section {
+    background: #fff9fb;
+}
+
+.miss-image {
+
+    /* IMAGE SIZE: 700 x 400 */
+    width: 700px;
+    height: 400px;
+
+    max-width: 100%;
+    object-fit: cover;
+
+    border-radius: 20px;
+    margin: 25px auto;
+
+    box-shadow: 0 8px 25px #e2b2c3;
+}
+
+.miss-words {
+    max-width: 700px;
+    margin: 15px auto 30px;
+
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+
+/* ================= BEST MEMORIES ================= */
+
+.memories-section {
+    background: linear-gradient(135deg,#fff0f5,#ffe1eb);
+}
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: 1050px;
+    margin: 40px auto 0;
+}
+
+.flip-card {
+    width: 100%;
+
+    /* MEMORY CARD HEIGHT */
+    height: 280px;
+
+    perspective: 1000px;
+    cursor: pointer;
+    outline: none;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transition: transform .7s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    backface-visibility: hidden;
+    box-shadow: 0 7px 20px rgba(120,50,80,.2);
+}
+
+.flip-front img {
+
+    /* MEMORY IMAGE SIZE: CARD WIDTH x 280 */
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+}
+
+.flip-front span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 13px;
+
+    color: white;
+    background: rgba(60,20,40,.65);
+
+    font-size: 17px;
+}
+
+.flip-back {
+    background: #d65383;
+    color: white;
+
+    transform: rotateY(180deg);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* ================= PERSONAL MESSAGE ================= */
+
+.message-section {
+    background: #fff9fb;
+}
+
+.message-image {
+
+    /* IMAGE SIZE: 350 x 350 */
+    width: 350px;
+    height: 350px;
+
+    max-width: 100%;
+    object-fit: cover;
+
+    border-radius: 20px;
+    margin: 25px auto;
+}
+
+/* ================= VOICE NOTE ================= */
+
+.voice-section {
+    background: linear-gradient(135deg,#ffe1eb,#fff7fa);
+}
+
+.voice-image {
+
+    /* IMAGE SIZE: 250 x 250 */
+    width: 250px;
+    height: 250px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    margin: 25px auto;
+
+    box-shadow: 0 8px 25px #d99aaf;
+}
+
+audio {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+
+    background: #c44572;
+    color: white;
+
+    font-size: 18px;
+}
+
+/* ================= FLOATING HEARTS ================= */
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+
+    color: #ed82a5;
+    pointer-events: none;
+
+    animation: floatHeart 1s linear forwards;
+    z-index: 100;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width: 900px) {
+
+    .memory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .small-images {
+        grid-template-columns: repeat(3, 1fr);
+        justify-items: center;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 600px) {
+
+    .login-page {
+        justify-content: center;
+        padding: 20px;
+        background-position: center;
+    }
+
+    .login-box {
+        padding: 35px 22px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .welcome-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .miss-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 7 / 4;
+    }
+
+    .small-images {
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: stretch;
+    }
+
+    .small-images img {
+        width: 100%;
+        height: 130px;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .flip-card {
+        height: 190px;
+    }
+
+    .flip-front img {
+        height: 190px;
+    }
+
+    .flip-back {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .flip-front span {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .message-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .voice-image {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+        <h1>Our Little World ❤️</h1>
+
+        <p>
+            A little place filled with our memories,
+            love and happiness.
+            <br>
+            Enter the secret password to enter.
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+        >
+
+        <button onclick="unlockWebsite()">
+            Unlock My World ❤️
+        </button>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= WEBSITE CONTENT ================= -->
+
+<div id="website">
+
+    <!-- WELCOME -->
+
+    <section class="welcome-section">
+
+        <h1 class="section-title">
+            Happy Birthday to ❤️
+        </h1>
+
+        <h2>My Favourite Person</h2>
+
+        <img
+            src="edit.jpeg"
+            class="welcome-image"
+            alt="Welcome memory"
+        >
+
+        <p class="section-text">
+            Happy Birthday ra bangaram ❤️🎂
+
+Nuvvu na life lo vachina tarvatha nenu chala beautiful moments experience chesanu. Nee smile, nee voice, nee tho spend chesina prathi moment naaku chala special. Mana madhya enni misunderstandings vachina, enni problems unna, ninnu love chesina feeling matram naaku eppatiki special ga untundi.
+
+Neeku eppudu em avasaram unna, em problem vachina, nenu unta. Nuvvu cheppina cheppakapoyina, nee kosam naatho ayye antha chestha. Nee happy moments lo nenu unna lekapoyina, nee badhalo matram neeku support ga undali anukuntunna. Nuvvu eppudu ontariga feel avvaku.
+
+Nuvvu happy ga undali, nee dreams anni fulfil avvali, nee face meeda smile eppatiki alane undali ani manaspoorthiga korukuntunna. Nuvvu deserve chese happiness antha neeku dorakali.
+
+Nenu perfect person ni kaakapovachu, konni sarlu ninnu hurt chesi undochu, kani ninnu love chesina feeling matram genuine. Mana memories naaku eppatiki precious.
+
+Nuvvu ekkada unna, evaritho unna happy ga undali. Nee life lo anni manchi vishayale jaragali.
+
+Once again, Happy Birthday ra ❤️🫂
+I love you so much. You will always be a special part of my heart. ❤️ 
+        </p>
+
+    </section>
+
+    <!-- I MISS YOU -->
+
+    <section class="miss-section">
+
+        <h1 class="section-title">
+            I Miss You ❤️
+        </h1>
+
+        <img
+            src="w2.jpeg"
+            class="miss-image"
+            alt="I miss you"
+        >
+
+        <div class="miss-words">
+            Actually manam car lo vellinapud challa happy feel ainundaay nenu neek byee chepalay ani nuv algitaay mala nenu car tiskoni ochi akinchukoni dimpadam 
+            and apud nuv echina memories life long untay epatki chusta eyes lo water ostay anko but control cheskunta apud smile kuda ostadi 
+            one thing is apud nuv na meeda legs petti and chala happy undaay that day, Thank you for being part in my life. i Miss You. ❤️
+        </div>
+
+       
+
+    </section>
+
+    <!-- BEST MEMORIES -->
+
+    <section class="memories-section">
+
+        <h1 class="section-title">
+            Nuv nak Echina Memories💗
+        </h1>
+
+        <p class="section-text">
+            Every picture has a story.
+            Tap each picture to reveal a little message.
+        </p>
+
+        <div class="memory-grid">
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m1.jpeg" alt="Memory one">
+                        <span>Your smile ❤️</span>
+                    </div>
+                    <div class="flip-back">
+                        Neek already chepina eeh pic lo undaay smile naak chaala estam ani and ur smile is always special.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m2.jpeg" alt="Memory two">
+                        <span>Gestures💕</span>
+                    </div>
+                    <div class="flip-back">
+                        Eeh oka pic aah kaadu naa degara manchi manchi images unay video calls lo tiskunay they are allways in my phone.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m3.jpeg" alt="Memory three">
+                        <span>Cap 🥰</span>
+                    </div>
+                    <div class="flip-back">
+                        Nuv navithaay chala Baguntav always keep smiling nuv cap petkuntaay chala bagunav and that day manam hyd vinayakulan chudanikay poinam manchi experience
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m4.jpeg" alt="Memory four">
+                        <span>spleep 💗</span>
+                    </div>
+                    <div class="flip-back">
+                        Nuv full padkuntav aaroju kuda nenu video call lo untaay nidrostundi ani chepi padkunav pandi lekka 
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m5.jpeg" alt="Memory five">
+                        <span>Outfit check❤️</span>
+                    </div>
+                    <div class="flip-back">
+                        Actually edi out fit check ani vc chesi gymnastics chestunav call lo kani adi chusi inka navukunta
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" tabindex="0" role="button">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="m6.jpeg" alt="Memory six">
+                        <span>Missing 💍</span>
+                    </div>
+                    <div class="flip-back">
+                       actually dance video di perdam ankuna but oddu ankuna
+                        i am really missing you ra elaa filter images lo kuda cute untav real ga baleka poina 
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PERSONAL MESSAGE -->
+
+    <section class="message-section">
+
+        <h1 class="section-title">
+            A Return Message For You 💌
+        </h1>
+
+        <img
+            src="l1.jpeg"
+            class="message-image"
+            alt="Personal message"
+        >
+
+        <p class="section-text">
+            manak oka fight aiendi apud rasina letter first time aaroju nak letter and rose and chocolates echindi oka ammayi 
+            you made that day special for me.and litrally nuv apatlo chala love chupistundaay may be epud chala feel avtu unta unapud 
+            manchiga chuskoleedu ani i hope naa position ento eh website create chetapud.
+            ❤️
+        </p>
+
+    </section>
+
+    <!-- VOICE NOTE -->
+
+    <section class="voice-section">
+
+        <h1 class="section-title">
+            Our first Photo  🎧
+        </h1>
+
+        <img
+            src="f1.jpeg"
+            class="voice-image"
+            alt="Voice note"
+        >
+
+        <p class="section-text">
+            I wanted you to hear this from my own voice.
+            Press play and listen.
+            (nenay kavali ani full photo petaleedu) ❤️
+        </p>
+
+        <audio controls>
+            <source src="voice.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        Made With All My Love ❤️
+        <br>
+        Forever & Always 💕
+    </footer>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+
+const correctPassword = "yala@411";
+
+function unlockWebsite() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("website").style.display = "block";
+
+        document.getElementById("error").textContent = "";
+
+        window.scrollTo(0, 0);
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Oops! Wrong password. Try again ❤️";
+
+    }
+}
+
+/* ENTER KEY */
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        unlockWebsite();
+    }
+
+});
+
+/* FLIP MEMORY CARDS */
+
+document.querySelectorAll(".flip-card").forEach(card => {
+
+    function flipCard() {
+        card.classList.toggle("flipped");
+    }
+
+    card.addEventListener("click", flipCard);
+
+    card.addEventListener("keydown", function(e) {
+
+        if (e.key === "Enter" || e.key === " ") {
+
+            e.preventDefault();
+            flipCard();
+
+        }
+
+    });
+
+});
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    if (document.getElementById("website").style.display !== "block") {
+        return;
+    }
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
